@@ -1,1 +1,1275 @@
-# fivesecond
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AQUA BARK 海櫞 | 5 Second Rule 五秒定律 (/aquaparty03)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            abyss: '#040D1A',
+            deepsea: '#07172E',
+            oceancard: '#0C2342',
+            gold: {
+              light: '#F7E7B4',
+              DEFAULT: '#D4AF37',
+              dark: '#9E7B1C',
+            }
+          },
+          fontFamily: {
+            serifDisplay: ['"Cinzel"', '"Noto Serif TC"', '"Noto Serif SC"', 'serif'],
+            sansBody: ['"Inter"', '"Noto Sans TC"', '"Noto Sans SC"', 'sans-serif'],
+          },
+          boxShadow: {
+            'gold-glow': '0 0 24px rgba(212, 175, 55, 0.28)',
+            'gold-strong': '0 0 36px rgba(212, 175, 55, 0.48)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #040D1A;
+      color: #F8FAFC;
+      font-family: 'Inter', 'Noto Sans TC', 'Noto Sans SC', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .aqua-bg-pattern {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 85% 85%, rgba(14, 58, 110, 0.35) 0%, transparent 60%),
+        linear-gradient(180deg, #040D1A 0%, #07172E 50%, #040D1A 100%);
+    }
+
+    .glass-gold-card {
+      background: linear-gradient(145deg, rgba(14, 37, 68, 0.85), rgba(6, 19, 38, 0.92));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(247, 231, 180, 0.18);
+    }
+
+    .btn-champagne {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B08922 100%);
+      color: #051124;
+      font-weight: 700;
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-champagne:active {
+      transform: scale(0.97);
+    }
+    .btn-champagne:disabled {
+      opacity: 0.45;
+      filter: grayscale(0.5);
+      cursor: not-allowed;
+    }
+
+    .flip-reveal {
+      animation: cardReveal 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes cardReveal {
+      0% {
+        opacity: 0;
+        transform: perspective(900px) rotateY(-45deg) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(900px) rotateY(0deg) scale(1);
+      }
+    }
+
+    @keyframes urgentPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .urgent-pulse {
+      animation: urgentPulse 0.4s infinite;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #040D1A; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.4); border-radius: 9999px; }
+  </style>
+</head>
+
+<body class="aqua-bg-pattern min-h-screen flex flex-col justify-between selection:bg-gold selection:text-abyss">
+
+  <!-- ==================== 設備驗證密碼閘門 ==================== -->
+  <div id="authGate" class="fixed inset-0 z-50 bg-abyss/95 backdrop-blur-xl flex items-center justify-center px-4 py-6">
+    <div class="w-full max-w-md glass-gold-card rounded-3xl p-6 sm:p-7 space-y-5 border-gold/50 shadow-gold-strong">
+      <div class="text-center space-y-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold/40 bg-gold/10 text-gold-light text-[11px] tracking-widest uppercase">
+          <span>🔒</span>
+          <span>DEVICE VERIFICATION</span>
+        </div>
+        <h2 class="font-serifDisplay text-xl sm:text-2xl font-bold text-gold-light">AQUA BARK 海櫞</h2>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          請輸入設備驗證密碼以進入《五秒定律》遊戲<br />
+          <span class="text-[11px] text-slate-400">關閉分頁或重新開啟後需重新驗證</span>
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="tokenInput" class="block text-xs text-gold-light/90 mb-1.5 font-medium">驗證密碼 / Access Token</label>
+          <input
+            id="tokenInput"
+            type="password"
+            autocomplete="off"
+            placeholder="請輸入驗證密碼"
+            onkeydown="if (event.key === 'Enter') checkToken()"
+            class="w-full px-4 py-3 rounded-xl bg-abyss/85 border border-gold/35 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold transition"
+          />
+        </div>
+
+        <p id="authError" class="hidden text-xs text-rose-400 bg-rose-950/60 border border-rose-500/40 rounded-xl px-3.5 py-2.5">
+          ❌ 驗證密碼錯誤，請重新輸入或確認連結參數。
+        </p>
+
+        <button onclick="checkToken()" class="btn-champagne w-full py-3.5 rounded-2xl text-sm sm:text-base tracking-wider">
+          驗證並進入遊戲
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 背景裝飾水波紋 SVG -->
+  <div class="fixed inset-0 pointer-events-none opacity-20 z-0 overflow-hidden">
+    <svg class="w-full h-full" viewBox="0 0 800 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="400" cy="240" r="280" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="6 6"/>
+      <circle cx="400" cy="240" r="380" stroke="#D4AF37" stroke-width="0.5"/>
+      <circle cx="400" cy="240" r="490" stroke="#D4AF37" stroke-width="0.4" stroke-dasharray="3 9"/>
+      <path d="M-50 920 Q 200 860 400 920 T 850 920" stroke="#D4AF37" stroke-width="0.7"/>
+      <path d="M-50 960 Q 200 900 400 960 T 850 960" stroke="#D4AF37" stroke-width="0.5"/>
+    </svg>
+  </div>
+
+  <!-- 置頂導覽列 -->
+  <header class="sticky top-0 z-40 bg-abyss/90 backdrop-blur-md border-b border-gold/25 px-3 py-2.5">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-1.5">
+      <div class="flex items-center gap-1.5">
+        <a href="https://www.aqua-bark.com" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1 text-xs text-gold-light hover:text-gold transition px-2.5 py-1.5 rounded-full border border-gold/30 bg-deepsea/80">
+          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
+          </svg>
+          <span data-i18n="backHome">官網</span>
+        </a>
+
+        <button onclick="openRulesModal()"
+                class="inline-flex items-center gap-1 text-xs text-gold hover:bg-gold/20 transition px-2.5 py-1.5 rounded-full border border-gold/45 bg-gold/10 font-medium">
+          <span>📖</span>
+          <span data-i18n="rulesBtn">玩法</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center">
+        <span class="font-serifDisplay text-xs sm:text-sm tracking-[0.18em] text-gold font-bold">AQUA BARK 海櫞</span>
+        <span id="routeBadge" class="text-[10px] tracking-widest text-gold-light/60 font-mono">/aquaparty03</span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <div class="flex rounded-full bg-deepsea border border-gold/30 p-0.5 text-[11px] font-medium">
+          <button onclick="setLanguage('tc')" id="lang-tc" class="px-2 py-1 rounded-full transition">繁</button>
+          <button onclick="setLanguage('sc')" id="lang-sc" class="px-2 py-1 rounded-full transition">简</button>
+          <button onclick="setLanguage('en')" id="lang-en" class="px-2 py-1 rounded-full transition">EN</button>
+        </div>
+        <button onclick="toggleSound()" id="soundBtn" aria-label="Toggle Sound"
+                class="p-1.5 rounded-full border border-gold/30 bg-deepsea text-gold-light hover:text-gold">
+          <svg id="iconSoundOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
+          </svg>
+          <svg id="iconSoundOff" class="w-4 h-4 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 獨立玩法說明頁面 ==================== -->
+  <div id="rulesModal" class="hidden fixed inset-0 z-50 bg-abyss/95 backdrop-blur-lg overflow-y-auto px-4 py-6">
+    <div class="max-w-lg mx-auto space-y-4">
+      <div class="flex items-center justify-between border-b border-gold/30 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">⏱️</span>
+          <h2 class="font-serifDisplay text-xl font-bold text-gold-light" data-i18n="rulesModalTitle">《五秒定律》玩法說明</h2>
+        </div>
+        <button onclick="closeRulesModal()" class="px-3 py-1.5 rounded-full border border-gold/40 bg-deepsea text-gold-light text-xs font-bold hover:bg-gold/20">
+          ✕ <span data-i18n="closeRulesBtn">返回遊戲</span>
+        </button>
+      </div>
+
+      <div class="glass-gold-card rounded-2xl p-5 space-y-4 text-sm text-slate-200 leading-relaxed">
+        <div>
+          <h3 class="font-bold text-gold text-base mb-1" data-i18n="rule1Heading">1. 遊戲目標</h3>
+          <p data-i18n="rule1Desc">考驗反應力與抗壓極限！在 5 秒倒數結束前，大聲說出題目要求的 3 個答案，成功過關即可奪得 1 分！</p>
+        </div>
+
+        <div class="border-t border-gold/15 pt-3">
+          <h3 class="font-bold text-gold text-base mb-1" data-i18n="rule2Heading">2. 開局設定</h3>
+          <ul class="list-disc pl-5 space-y-1 text-slate-300">
+            <li data-i18n="rule2Item1">選擇 3 至 15 位玩家，輸入玩家姓名或一鍵自動生成編號。</li>
+            <li data-i18n="rule2Item2">自由挑選專屬題庫主題（派對題、戀愛題、八卦題、腦筋急轉彎題、英文題），亦可選擇「隨機主題」混合挑戰！</li>
+          </ul>
+        </div>
+
+        <div class="border-t border-gold/15 pt-3">
+          <h3 class="font-bold text-gold text-base mb-1" data-i18n="rule3Heading">3. 回合流程（每人輪流 3 次）</h3>
+          <ol class="list-decimal pl-5 space-y-1.5 text-slate-300">
+            <li data-i18n="rule3Item1">整局遊戲共進行 3 個大回合，每位玩家在整場遊戲中會輪流挑戰 3 次。</li>
+            <li data-i18n="rule3Item2">輪到該玩家時，畫面會隱藏題目。準備好後按下「開始」，題目才會顯示並立即啟動 5.0 秒倒數！</li>
+            <li data-i18n="rule3Item3">玩家必須在 5 秒內完整說出 3 個符合題意的答案，並由旁人或自己立即按下「過關（+1分）」。</li>
+            <li data-i18n="rule3Item4">若 5 秒時間到仍未答完，或按下「過唔到關」，該題作廢不計分，自動交棒給下一位玩家。</li>
+          </ol>
+        </div>
+
+        <div class="border-t border-gold/15 pt-3">
+          <h3 class="font-bold text-gold text-base mb-1" data-i18n="rule4Heading">4. 勝負判定</h3>
+          <p data-i18n="rule4Desc">當所有玩家都完成 3 次挑戰後，系統將自動結算總積分排行榜，最高分者成為本場《五秒定律》冠軍！（若同分則並列冠軍，亦可加賽一局分高下）</p>
+        </div>
+      </div>
+
+      <button onclick="closeRulesModal()" class="btn-champagne w-full py-3.5 rounded-2xl text-base tracking-wider">
+        <span data-i18n="gotItBtn">明白！立即開始玩</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 主內容容器 -->
+  <main class="relative z-10 flex-1 w-full max-w-lg mx-auto px-4 py-5 flex flex-col">
+
+    <!-- 標題徽章區 -->
+    <div class="text-center mb-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold/40 bg-gold/10 text-gold-light text-xs tracking-widest mb-2">
+        <span>CARD 03</span>
+        <span>•</span>
+        <span>5 SECOND RULE</span>
+      </div>
+      <h1 class="font-serifDisplay text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-gold-light tracking-wide"
+          data-i18n="gameTitle">
+        五秒定律・極速挑戰
+      </h1>
+      <p class="text-xs text-slate-300/80 mt-1" data-i18n="gameSubtitle">
+        限時 5 秒講出 3 個答案，腦袋空白定神速過關？
+      </p>
+    </div>
+
+    <!-- ==================== 畫面一：開局設定精靈 ==================== -->
+    <section id="setupScreen" class="space-y-4">
+
+      <!-- 步驟 1：選擇玩家人數 (3 - 15 人) -->
+      <div class="glass-gold-card rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">1</span>
+            <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step1Title">選擇玩家人數</h2>
+          </div>
+          <span class="text-xs text-slate-400" data-i18n="playerRange">3 – 15 人</span>
+        </div>
+
+        <div class="flex items-center justify-center gap-5 my-2">
+          <button onclick="changePlayerCount(-1)"
+                  class="w-11 h-11 rounded-full border border-gold/50 bg-deepsea text-gold text-xl font-bold flex items-center justify-center hover:bg-gold/20 active:scale-95 transition">
+            −
+          </button>
+          <div class="text-center min-w-[84px]">
+            <span id="playerCountDisplay" class="font-serifDisplay text-4xl font-extrabold text-gold">4</span>
+            <span class="block text-[11px] text-slate-400 mt-0.5" data-i18n="playersUnit">位玩家</span>
+          </div>
+          <button onclick="changePlayerCount(1)"
+                  class="w-11 h-11 rounded-full border border-gold/50 bg-deepsea text-gold text-xl font-bold flex items-center justify-center hover:bg-gold/20 active:scale-95 transition">
+            +
+          </button>
+        </div>
+
+        <div class="grid grid-cols-5 gap-1.5 mt-3">
+          <button onclick="setPlayerCount(3)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300 hover:border-gold">3</button>
+          <button onclick="setPlayerCount(6)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300 hover:border-gold">6</button>
+          <button onclick="setPlayerCount(9)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300 hover:border-gold">9</button>
+          <button onclick="setPlayerCount(12)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300 hover:border-gold">12</button>
+          <button onclick="setPlayerCount(15)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300 hover:border-gold">15</button>
+        </div>
+      </div>
+
+      <!-- 步驟 2：輸入玩家姓名 / 自動生成編號 -->
+      <div class="glass-gold-card rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">2</span>
+            <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step2Title">玩家名單</h2>
+          </div>
+          <button onclick="autoGenerateNames()"
+                  class="inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-full border border-gold/50 bg-gold/15 text-gold-light hover:bg-gold/25 active:scale-95 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
+            </svg>
+            <span data-i18n="autoGenBtn">自動生成編號</span>
+          </button>
+        </div>
+
+        <div id="playerInputsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-56 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- 步驟 3：選擇遊戲主題 -->
+      <div class="glass-gold-card rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">3</span>
+            <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step3Title">選擇遊戲主題</h2>
+          </div>
+        </div>
+
+        <div id="topicGrid" class="grid grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- 開始遊戲按鈕 -->
+      <button onclick="startGame()" class="btn-champagne w-full py-4 rounded-2xl text-base sm:text-lg tracking-wider shadow-gold-strong flex items-center justify-center gap-2">
+        <span data-i18n="startBtn">開始五秒對決</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+        </svg>
+      </button>
+    </section>
+
+    <!-- ==================== 畫面二：五秒定律對戰主畫面 ==================== -->
+    <section id="gameScreen" class="hidden flex-1 flex flex-col justify-between space-y-4">
+
+      <div class="flex items-center justify-between glass-gold-card rounded-xl px-3.5 py-2.5">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="activeTopicBadge" class="font-bold text-xs text-gold-light px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/40">
+            派對題
+          </span>
+          <span id="roundProgressBadge" class="text-xs font-mono text-slate-300">
+            第 1 / 3 輪
+          </span>
+        </div>
+        <button onclick="backToSetup()" class="text-xs text-gold-light/80 hover:text-gold underline underline-offset-4" data-i18n="editPlayersBtn">
+          重新設定
+        </button>
+      </div>
+
+      <div id="liveScoreStrip" class="flex gap-2 overflow-x-auto pb-1"></div>
+
+      <div class="glass-gold-card rounded-2xl p-4 text-center border-gold/60 shadow-gold-glow">
+        <div class="flex items-center justify-center gap-2 text-[11px] uppercase tracking-[0.2em] text-gold/80 mb-1">
+          <span data-i18n="currentTurnLabel">CURRENT CHALLENGER</span>
+          <span>•</span>
+          <span id="playerAttemptText">第 1 / 3 次機會</span>
+        </div>
+        <div id="currentPlayerName" class="font-serifDisplay text-2xl sm:text-3xl font-extrabold text-gold-light">
+          玩家 01
+        </div>
+      </div>
+
+      <!-- 階段 A：準備開始 -->
+      <div id="readyPhaseBox" class="glass-gold-card rounded-3xl p-6 sm:p-8 text-center space-y-5 flex-1 flex flex-col items-center justify-center">
+        <div class="w-20 h-20 rounded-full border-2 border-gold/50 bg-gold/10 flex items-center justify-center text-4xl shadow-gold-glow">
+          ⏱️
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="text-lg sm:text-xl font-bold text-white" data-i18n="readyTitle">準備好迎接 5 秒挑戰未？</h3>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-xs mx-auto" data-i18n="readyDesc">
+            按下「開始」後，題目會立即顯示並開始 5 秒倒數！
+          </p>
+        </div>
+        <button onclick="revealAndStartTimer()" class="btn-champagne w-full max-w-xs py-4 rounded-2xl text-lg tracking-widest shadow-gold-strong">
+          ▶ <span data-i18n="revealStartBtn">開始</span>
+        </button>
+      </div>
+
+      <!-- 階段 B：題目顯示 + 5秒倒數 -->
+      <div id="activePhaseBox" class="hidden glass-gold-card rounded-3xl p-5 sm:p-6 space-y-5 flip-reveal flex-1 flex flex-col justify-between">
+        
+        <div class="flex items-center justify-between border-b border-gold/20 pb-2.5">
+          <span id="questionTopicTag" class="px-3 py-1 rounded-full text-xs font-bold tracking-wider bg-gold/20 text-gold-light border border-gold/40">
+            派對題
+          </span>
+          <span class="text-xs font-mono text-gold/80">5.0s LIMIT</span>
+        </div>
+
+        <div class="min-h-[120px] flex items-center justify-center text-center px-2 py-3">
+          <p id="questionText" class="text-xl sm:text-2xl font-extrabold leading-relaxed text-white">
+            請說出 3 種...
+          </p>
+        </div>
+
+        <div id="timerBox" class="bg-abyss/85 rounded-2xl p-4 border border-gold/35">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-slate-300 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span data-i18n="timerLabel">5秒限時倒數</span>
+            </span>
+            <span id="timerNumber" class="font-mono font-extrabold text-2xl text-gold">5.0s</span>
+          </div>
+          <div class="w-full h-3 bg-deepsea rounded-full overflow-hidden">
+            <div id="timerBar" class="h-full bg-gradient-to-r from-gold-light via-gold to-amber-500 transition-all duration-75" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button onclick="recordTurnResult(false)" id="failBtn"
+                  class="py-4 px-3 rounded-2xl border-2 border-rose-400/60 bg-rose-950/60 hover:bg-rose-900/75 text-rose-200 font-bold text-base active:scale-95 transition flex flex-col items-center justify-center gap-1">
+            <span class="text-xl">❌</span>
+            <span data-i18n="failBtn">過唔到關</span>
+          </button>
+
+          <button onclick="recordTurnResult(true)" id="passBtn"
+                  class="py-4 px-3 rounded-2xl border-2 border-emerald-400/80 bg-gradient-to-b from-emerald-600/80 to-emerald-900/90 hover:from-emerald-500 hover:to-emerald-800 text-white font-extrabold text-base shadow-[0_0_20px_rgba(16,185,129,0.35)] active:scale-95 transition flex flex-col items-center justify-center gap-1">
+            <span class="text-xl">✅</span>
+            <span data-i18n="passBtn">過關 (+1分)</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== 畫面三：最終排行榜結算畫面 ==================== -->
+    <section id="resultScreen" class="hidden space-y-5 flip-reveal">
+      <div class="glass-gold-card rounded-3xl p-6 text-center space-y-3 border-gold/60 shadow-gold-strong">
+        <div class="text-4xl">🏆</div>
+        <h2 class="font-serifDisplay text-2xl font-extrabold text-gold-light" data-i18n="finalTitle">
+          最終積分龍虎榜
+        </h2>
+        <p class="text-xs text-slate-300" data-i18n="finalSubtitle">
+          全員 3 輪挑戰完成！恭喜最高分玩家勝出！
+        </p>
+
+        <div id="winnerBanner" class="mt-3 p-4 rounded-2xl bg-gradient-to-r from-gold/20 via-gold/30 to-gold/20 border border-gold">
+          <span class="text-[11px] tracking-widest uppercase text-gold-light block" data-i18n="championLabel">CHAMPION</span>
+          <div id="winnerNames" class="font-serifDisplay text-2xl font-extrabold text-white mt-1">
+            玩家 01
+          </div>
+          <div id="winnerScoreText" class="text-xs text-gold-light font-mono mt-1">
+            3 分
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-gold-card rounded-2xl p-4 space-y-2" id="leaderboardList"></div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="backToSetup()" class="py-3.5 px-4 rounded-2xl border border-gold/50 bg-deepsea text-gold-light font-bold text-sm hover:bg-gold/15 transition">
+          <span data-i18n="changeSetupBtn">更改人數 / 主題</span>
+        </button>
+        <button onclick="playAgainSameSetup()" class="btn-champagne py-3.5 px-4 rounded-2xl text-sm tracking-wider">
+          <span data-i18n="playAgainBtn">原班人馬再玩一局</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="relative z-10 text-center py-3 px-4 border-t border-gold/15 text-[11px] text-slate-400/80">
+    <p>© 2026 AQUA BARK 海櫞 • <a href="https://www.aqua-bark.com" target="_blank" class="text-gold-light hover:underline">www.aqua-bark.com</a></p>
+  </footer>
+
+  <!-- ==================== 核心邏輯與 PDF 題庫 ==================== -->
+  <script>
+    // ---------------- 設備驗證密碼設定（關閉分頁或重新開啟一律需重新驗證） ----------------
+    const VALID_TOKENS = ["aqua-bark-k9m4-p7x2-v8q5-07"];
+    const AUTH_STORAGE_KEY = "aquabark_token";
+
+    function getUrlParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    function lockAuthGate(clearError = true) {
+      try {
+        sessionStorage.removeItem(AUTH_STORAGE_KEY);
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+      } catch (e) {}
+
+      const gate = document.getElementById("authGate");
+      const inputDom = document.getElementById("tokenInput");
+      const errDom = document.getElementById("authError");
+
+      if (gate) gate.classList.remove("hidden");
+      if (inputDom) inputDom.value = "";
+      if (errDom && clearError) errDom.classList.add("hidden");
+    }
+
+    function stripTokenFromUrl() {
+      try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has("token")) {
+          url.searchParams.delete("token");
+          const nextSearch = url.searchParams.toString();
+          const nextUrl = url.pathname + (nextSearch ? "?" + nextSearch : "") + url.hash;
+          window.history.replaceState({}, document.title, nextUrl);
+        }
+      } catch (e) {}
+    }
+
+    function unlockAuthGate() {
+      const gate = document.getElementById("authGate");
+      const errDom = document.getElementById("authError");
+      if (gate) gate.classList.add("hidden");
+      if (errDom) errDom.classList.add("hidden");
+      stripTokenFromUrl();
+    }
+
+    function checkToken() {
+      const inputDom = document.getElementById("tokenInput");
+      const errDom = document.getElementById("authError");
+      const typedToken = (inputDom && inputDom.value ? inputDom.value : "").trim();
+      const urlToken = (getUrlParam("token") || "").trim();
+      const candidateToken = typedToken || urlToken;
+
+      if (VALID_TOKENS.includes(candidateToken)) {
+        unlockAuthGate();
+      } else {
+        if (errDom) errDom.classList.remove("hidden");
+      }
+    }
+
+    function initAuth() {
+      lockAuthGate(true);
+
+      const urlTk = (getUrlParam("token") || "").trim();
+      if (!urlTk) return;
+
+      if (VALID_TOKENS.includes(urlTk)) {
+        unlockAuthGate();
+      } else {
+        const errDom = document.getElementById("authError");
+        if (errDom) errDom.classList.remove("hidden");
+      }
+    }
+
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) {
+        initAuth();
+      }
+    });
+    window.addEventListener("pagehide", () => lockAuthGate(true));
+    window.addEventListener("beforeunload", () => lockAuthGate(true));
+
+    (function initRouteDisplay() {
+      const path = window.location.pathname;
+      const badge = document.getElementById('routeBadge');
+      if (path && path.includes('aquaparty03')) {
+        badge.textContent = path;
+      } else {
+        badge.textContent = '/aquaparty03';
+      }
+    })();
+
+    // 主題定義（5大主題 + 隨機主題）
+    const TOPICS = [
+      { id: 'party', icon: '🎉', tc: '派對題', sc: '派对题', en: 'Party' },
+      { id: 'love', icon: '💘', tc: '戀愛題', sc: '恋爱题', en: 'Love' },
+      { id: 'gossip', icon: '🤫', tc: '八卦題', sc: '八卦题', en: 'Gossip' },
+      { id: 'brainteaser', icon: '🧠', tc: '腦筋急轉彎題', sc: '脑筋急转弯题', en: 'Brain Teaser' },
+      { id: 'english', icon: '🔤', tc: '英文題', sc: '英文题', en: 'English Only' },
+      { id: 'random', icon: '🎲', tc: '隨機主題', sc: '随机主题', en: 'Random Mix' }
+    ];
+
+    const state = {
+      lang: 'tc',
+      soundEnabled: true,
+      playerCount: 4,
+      players: [],
+      selectedTopic: 'party',
+      totalTurnsPerPlayer: 3,
+      currentTurnIndex: 0,
+      isTimerRunning: false,
+      timerInterval: null,
+      timeLeft: 5.0,
+      usedQuestions: {
+        party: new Set(),
+        love: new Set(),
+        gossip: new Set(),
+        brainteaser: new Set(),
+        english: new Set()
+      }
+    };
+
+    const i18n = {
+      tc: {
+        backHome: '官網',
+        rulesBtn: '玩法',
+        rulesModalTitle: '《五秒定律》玩法說明',
+        closeRulesBtn: '返回遊戲',
+        gotItBtn: '明白！立即開始玩',
+        rule1Heading: '1. 遊戲目標',
+        rule1Desc: '考驗反應力與抗壓極限！在 5 秒倒數結束前，大聲說出題目要求的 3 個答案，成功過關即可奪得 1 分！',
+        rule2Heading: '2. 開局設定',
+        rule2Item1: '選擇 3 至 15 位玩家，輸入玩家姓名或一鍵自動生成編號。',
+        rule2Item2: '自由挑選專屬題庫主題（派對題、戀愛題、八卦題、腦筋急轉彎題、英文題），亦可選擇「隨機主題」混合挑戰！',
+        rule3Heading: '3. 回合流程（每人輪流 3 次）',
+        rule3Item1: '整局遊戲共進行 3 個大回合，每位玩家在整場遊戲中會輪流挑戰 3 次。',
+        rule3Item2: '輪到該玩家時，畫面會先隱藏題目。準備好後按下「開始」，題目才會顯示並立即啟動 5.0 秒倒數！',
+        rule3Item3: '玩家必須在 5 秒內完整說出 3 個符合題意的答案，並立即按下「過關（+1分）」。',
+        rule3Item4: '若 5 秒時間到仍未答完，或按下「過唔到關」，該題作廢不計分，自動交棒給下一位玩家。',
+        rule4Heading: '4. 勝負判定',
+        rule4Desc: '當所有玩家都完成 3 次挑戰後，系統將自動結算總積分排行榜，最高分者成為本場《五秒定律》冠軍！',
+        gameTitle: '五秒定律・極速挑戰',
+        gameSubtitle: '限時 5 秒講出 3 個答案，腦袋空白定神速過關？',
+        step1Title: '選擇玩家人數',
+        playerRange: '3 – 15 人',
+        playersUnit: '位玩家',
+        step2Title: '玩家名單',
+        autoGenBtn: '自動生成編號',
+        playerPlaceholder: '玩家',
+        step3Title: '選擇遊戲主題',
+        startBtn: '開始五秒對決',
+        editPlayersBtn: '重新設定',
+        currentTurnLabel: '本輪挑戰者',
+        attemptFmt: (r, total) => `第 ${r} / ${total} 次機會`,
+        roundFmt: (r, total) => `第 ${r} / ${total} 輪`,
+        readyTitle: '準備好迎接 5 秒挑戰未？',
+        readyDesc: '按下「開始」後，題目會立即顯示並開始 5 秒倒數！',
+        revealStartBtn: '開始',
+        timerLabel: '5秒限時倒數',
+        timeUpText: '時間到！',
+        failBtn: '過唔到關',
+        passBtn: '過關 (+1分)',
+        finalTitle: '最終積分龍虎榜',
+        finalSubtitle: '全員 3 輪挑戰完成！恭喜最高分玩家勝出！',
+        championLabel: '本場冠軍 CHAMPION',
+        scoreUnit: (s) => `${s} 分`,
+        changeSetupBtn: '更改人數 / 主題',
+        playAgainBtn: '原班人馬再玩一局'
+      },
+      sc: {
+        backHome: '官网',
+        rulesBtn: '玩法',
+        rulesModalTitle: '《五秒定律》玩法说明',
+        closeRulesBtn: '返回游戏',
+        gotItBtn: '明白！立即开始玩',
+        rule1Heading: '1. 游戏目标',
+        rule1Desc: '考验反应力与抗压极限！在 5 秒倒数结束前，大声说出题目要求的 3 个答案，成功过关即可夺得 1 分！',
+        rule2Heading: '2. 开局设置',
+        rule2Item1: '选择 3 至 15 位玩家，输入玩家姓名或一键自动生成编号。',
+        rule2Item2: '自由挑选专属题库主题（派对题、恋爱题、八卦题、脑筋急转弯题、英文题），亦可选择“随机主题”混合挑战！',
+        rule3Heading: '3. 回合流程（每人轮流 3 次）',
+        rule3Item1: '整局游戏共进行 3 个大回合，每位玩家在整场游戏中会轮流挑战 3 次。',
+        rule3Item2: '轮到该玩家时，画面会先隐藏题目。准备好后按下“开始”，题目才会显示并立即启动 5.0 秒倒数！',
+        rule3Item3: '玩家必须在 5 秒内完整说出 3 个符合题意的答案，并立即按下“过关（+1分）”。',
+        rule3Item4: '若 5 秒时间到仍未答完，或按下“过不了关”，该题作废不计分，自动交棒给下一位玩家。',
+        rule4Heading: '4. 胜负判定',
+        rule4Desc: '当所有玩家都完成 3 次挑战后，系统将自动结算总积分排行榜，最高分者成为本场《五秒定律》冠军！',
+        gameTitle: '五秒定律・极速挑战',
+        gameSubtitle: '限时 5 秒说出 3 个答案，脑袋空白还是神速过关？',
+        step1Title: '选择玩家人数',
+        playerRange: '3 – 15 人',
+        playersUnit: '位玩家',
+        step2Title: '玩家名单',
+        autoGenBtn: '自动生成编号',
+        playerPlaceholder: '玩家',
+        step3Title: '选择游戏主题',
+        startBtn: '开始五秒对决',
+        editPlayersBtn: '重新设置',
+        currentTurnLabel: '本轮挑战者',
+        attemptFmt: (r, total) => `第 ${r} / ${total} 次机会`,
+        roundFmt: (r, total) => `第 ${r} / ${total} 轮`,
+        readyTitle: '准备好迎接 5 秒挑战了吗？',
+        readyDesc: '按下“开始”后，题目会立即显示并开始 5 秒倒数！',
+        revealStartBtn: '开始',
+        timerLabel: '5秒限时倒数',
+        timeUpText: '时间到！',
+        failBtn: '过不了关',
+        passBtn: '过关 (+1分)',
+        finalTitle: '最终积分龙虎榜',
+        finalSubtitle: '全员 3 轮挑战完成！恭喜最高分玩家胜出！',
+        championLabel: '本场冠军 CHAMPION',
+        scoreUnit: (s) => `${s} 分`,
+        changeSetupBtn: '更改人数 / 主题',
+        playAgainBtn: '原班人马再玩一局'
+      },
+      en: {
+        backHome: 'Official Site',
+        rulesBtn: 'Rules',
+        rulesModalTitle: 'How to Play: 5 Second Rule',
+        closeRulesBtn: 'Back to Game',
+        gotItBtn: 'Got It! Let’s Play',
+        rule1Heading: '1. Objective',
+        rule1Desc: 'Think fast under pressure! Name 3 items matching the prompt before the 5-second timer hits zero to score 1 point.',
+        rule2Heading: '2. Game Setup',
+        rule2Item1: 'Select 3 to 15 players and enter custom names or auto-generate player IDs.',
+        rule2Item2: 'Pick a specific category (Party, Love, Gossip, Brain Teaser, English Only) or choose Random Mix.',
+        rule3Heading: '3. Turn Flow (3 Turns Per Player)',
+        rule3Item1: 'The game runs for 3 full rounds—every player gets 3 turns in total.',
+        rule3Item2: 'The prompt stays hidden until the active player taps "START", which reveals the prompt and triggers the 5.0s countdown.',
+        rule3Item3: 'Say 3 valid answers within 5 seconds and tap "PASS (+1 pt)" before time runs out.',
+        rule3Item4: 'If time expires or you tap "FAILED", 0 points are awarded and play passes to the next player.',
+        rule4Heading: '4. Winning the Game',
+        rule4Desc: 'Once all players complete their 3 turns, the final leaderboard crowns the player with the highest score!',
+        gameTitle: '5 Second Rule',
+        gameSubtitle: 'Name 3 things in 5 seconds—beat the clock or freeze up!',
+        step1Title: 'Number of Players',
+        playerRange: '3 – 15 Players',
+        playersUnit: 'Players',
+        step2Title: 'Player Roster',
+        autoGenBtn: 'Auto-Generate IDs',
+        playerPlaceholder: 'Player',
+        step3Title: 'Select Category',
+        startBtn: 'Start 5-Second Battle',
+        editPlayersBtn: 'Reset Setup',
+        currentTurnLabel: 'ACTIVE PLAYER',
+        attemptFmt: (r, total) => `Turn ${r} of ${total}`,
+        roundFmt: (r, total) => `Round ${r} / ${total}`,
+        readyTitle: 'Ready for the 5-Second Countdown?',
+        readyDesc: 'Tap START to reveal your prompt and immediately begin the 5-second timer!',
+        revealStartBtn: 'START',
+        timerLabel: '5s Countdown Timer',
+        timeUpText: 'TIME UP!',
+        failBtn: 'FAILED',
+        passBtn: 'PASS (+1 pt)',
+        finalTitle: 'Final Leaderboard',
+        finalSubtitle: 'All 3 rounds complete! Congrats to our top scorer!',
+        championLabel: 'CHAMPION',
+        scoreUnit: (s) => `${s} ${s === 1 ? 'pt' : 'pts'}`,
+        changeSetupBtn: 'Change Players / Topic',
+        playAgainBtn: 'Play Again (Same Group)'
+      }
+    };
+
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq, type = 'sine', duration = 0.08, vol = 0.15) {
+      if (!state.soundEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playPassChime() {
+      playTone(587.33, 'triangle', 0.12, 0.2);
+      setTimeout(() => playTone(880, 'sine', 0.25, 0.25), 90);
+    }
+
+    function playWinFanfare() {
+      playTone(523.25, 'triangle', 0.15, 0.2);
+      setTimeout(() => playTone(659.25, 'triangle', 0.15, 0.2), 100);
+      setTimeout(() => playTone(783.99, 'triangle', 0.2, 0.22), 200);
+      setTimeout(() => playTone(1046.5, 'sine', 0.45, 0.25), 300);
+    }
+
+    function playBuzzer() {
+      playTone(155, 'sawtooth', 0.35, 0.24);
+      setTimeout(() => playTone(125, 'sawtooth', 0.45, 0.24), 170);
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('iconSoundOn').classList.toggle('hidden', !state.soundEnabled);
+      document.getElementById('iconSoundOff').classList.toggle('hidden', state.soundEnabled);
+      if (state.soundEnabled) playTone(660, 'sine', 0.1, 0.15);
+    }
+
+    function openRulesModal() {
+      playTone(620, 'sine', 0.08, 0.12);
+      document.getElementById('rulesModal').classList.remove('hidden');
+    }
+    function closeRulesModal() {
+      playTone(520, 'sine', 0.08, 0.12);
+      document.getElementById('rulesModal').classList.add('hidden');
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      ['tc', 'sc', 'en'].forEach(code => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (code === lang) {
+          btn.classList.add('bg-gold', 'text-abyss', 'font-bold');
+          btn.classList.remove('text-slate-300');
+        } else {
+          btn.classList.remove('bg-gold', 'text-abyss', 'font-bold');
+          btn.classList.add('text-slate-300');
+        }
+      });
+
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (typeof dict[key] === 'string') el.textContent = dict[key];
+      });
+
+      renderTopicButtons();
+      renderPlayerInputs(true);
+      if (!document.getElementById('gameScreen').classList.contains('hidden')) {
+        updateGameHeaderAndTurnUI();
+      }
+    }
+
+    function changePlayerCount(delta) {
+      setPlayerCount(state.playerCount + delta);
+    }
+
+    function setPlayerCount(num) {
+      const clamped = Math.max(3, Math.min(15, num));
+      state.playerCount = clamped;
+      document.getElementById('playerCountDisplay').textContent = clamped;
+      playTone(520, 'sine', 0.05, 0.1);
+
+      document.querySelectorAll('.count-pill').forEach(pill => {
+        if (parseInt(pill.textContent) === clamped) {
+          pill.classList.add('border-gold', 'bg-gold/25', 'text-gold-light', 'font-bold');
+        } else {
+          pill.classList.remove('border-gold', 'bg-gold/25', 'text-gold-light', 'font-bold');
+        }
+      });
+
+      renderPlayerInputs(false);
+    }
+
+    function getDefaultPlayerName(index) {
+      const numStr = String(index + 1).padStart(2, '0');
+      const prefix = i18n[state.lang].playerPlaceholder;
+      return `${prefix} ${numStr}`;
+    }
+
+    function renderPlayerInputs(updateAutoNamesOnly = false) {
+      const container = document.getElementById('playerInputsContainer');
+      const existingInputs = Array.from(container.querySelectorAll('input'));
+      const oldValues = existingInputs.map(inp => inp.value);
+
+      container.innerHTML = '';
+      for (let i = 0; i < state.playerCount; i++) {
+        const div = document.createElement('div');
+        div.className = 'relative flex items-center';
+
+        const badge = document.createElement('span');
+        badge.className = 'absolute left-3 text-[11px] font-mono text-gold/75 pointer-events-none';
+        badge.textContent = `#${String(i + 1).padStart(2, '0')}`;
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.maxLength = 16;
+        input.className = 'w-full pl-10 pr-3 py-2 rounded-xl bg-abyss/80 border border-gold/30 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold transition';
+
+        const prevVal = oldValues[i];
+        const isAutoPattern = !prevVal || /^(玩家|Player)\s*\d{2}$/.test(prevVal.trim());
+        if (updateAutoNamesOnly) {
+          input.value = isAutoPattern ? getDefaultPlayerName(i) : prevVal;
+        } else {
+          input.value = prevVal ? prevVal : getDefaultPlayerName(i);
+        }
+
+        div.appendChild(badge);
+        div.appendChild(input);
+        container.appendChild(div);
+      }
+    }
+
+    function autoGenerateNames() {
+      playTone(680, 'triangle', 0.08, 0.14);
+      const inputs = document.querySelectorAll('#playerInputsContainer input');
+      inputs.forEach((inp, idx) => {
+        inp.value = getDefaultPlayerName(idx);
+      });
+    }
+
+    function renderTopicButtons() {
+      const grid = document.getElementById('topicGrid');
+      grid.innerHTML = '';
+      TOPICS.forEach(t => {
+        const isSelected = state.selectedTopic === t.id;
+        const btn = document.createElement('button');
+        btn.onclick = () => selectTopic(t.id);
+        btn.className = isSelected
+          ? 'py-3 px-3 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-xs sm:text-sm shadow-gold-glow transition flex items-center gap-2 text-left'
+          : 'py-3 px-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-medium text-xs sm:text-sm hover:border-gold/70 transition flex items-center gap-2 text-left';
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'text-base shrink-0';
+        iconSpan.textContent = t.icon;
+
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'truncate';
+        labelSpan.textContent = t[state.lang];
+
+        btn.appendChild(iconSpan);
+        btn.appendChild(labelSpan);
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectTopic(topicId) {
+      state.selectedTopic = topicId;
+      playTone(600, 'sine', 0.07, 0.12);
+      renderTopicButtons();
+    }
+
+    function startGame() {
+      const inputs = document.querySelectorAll('#playerInputsContainer input');
+      state.players = Array.from(inputs).map((inp, idx) => ({
+        name: inp.value.trim() || getDefaultPlayerName(idx),
+        score: 0
+      }));
+
+      state.currentTurnIndex = 0;
+      playWinFanfare();
+
+      document.getElementById('setupScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+
+      prepareTurnUI();
+    }
+
+    function playAgainSameSetup() {
+      state.players.forEach(p => p.score = 0);
+      state.currentTurnIndex = 0;
+      playWinFanfare();
+
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+      prepareTurnUI();
+    }
+
+    function backToSetup() {
+      stopTimer();
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('setupScreen').classList.remove('hidden');
+    }
+
+    function getTopicLabel(topicId) {
+      const found = TOPICS.find(t => t.id === topicId);
+      return found ? `${found.icon} ${found[state.lang]}` : topicId;
+    }
+
+    function updateGameHeaderAndTurnUI() {
+      const dict = i18n[state.lang];
+      const n = state.players.length;
+      const playerIdx = state.currentTurnIndex % n;
+      const roundNum = Math.floor(state.currentTurnIndex / n) + 1;
+
+      document.getElementById('activeTopicBadge').textContent = getTopicLabel(state.selectedTopic);
+      document.getElementById('roundProgressBadge').textContent = dict.roundFmt(roundNum, state.totalTurnsPerPlayer);
+      document.getElementById('playerAttemptText').textContent = dict.attemptFmt(roundNum, state.totalTurnsPerPlayer);
+      document.getElementById('currentPlayerName').textContent = state.players[playerIdx].name;
+
+      const strip = document.getElementById('liveScoreStrip');
+      strip.innerHTML = '';
+      state.players.forEach((p, idx) => {
+        const chip = document.createElement('div');
+        const isCurrent = idx === playerIdx;
+        chip.className = isCurrent
+          ? 'shrink-0 px-3 py-1.5 rounded-xl border border-gold bg-gold/20 text-gold-light text-xs font-bold flex items-center gap-1.5'
+          : 'shrink-0 px-3 py-1.5 rounded-xl border border-gold/20 bg-deepsea/70 text-slate-300 text-xs flex items-center gap-1.5';
+        chip.innerHTML = `<span>${p.name}</span><span class="font-mono text-gold font-bold">${p.score}</span>`;
+        strip.appendChild(chip);
+      });
+    }
+
+    function prepareTurnUI() {
+      stopTimer();
+      updateGameHeaderAndTurnUI();
+
+      document.getElementById('activePhaseBox').classList.add('hidden');
+      document.getElementById('readyPhaseBox').classList.remove('hidden');
+      document.getElementById('timerBox').classList.remove('urgent-pulse');
+    }
+
+    function revealAndStartTimer() {
+      playTone(720, 'sine', 0.1, 0.18);
+
+      const nonRandomIds = ['party', 'love', 'gossip', 'brainteaser', 'english'];
+      const actualTopicId = state.selectedTopic === 'random'
+        ? nonRandomIds[Math.floor(Math.random() * nonRandomIds.length)]
+        : state.selectedTopic;
+
+      const bank = QUESTION_BANKS[actualTopicId];
+      const usedSet = state.usedQuestions[actualTopicId];
+      if (usedSet.size >= bank.length) usedSet.clear();
+
+      let qIdx;
+      do {
+        qIdx = Math.floor(Math.random() * bank.length);
+      } while (usedSet.has(qIdx));
+      usedSet.add(qIdx);
+
+      const questionStr = bank[qIdx];
+
+      document.getElementById('questionTopicTag').textContent = getTopicLabel(actualTopicId);
+      document.getElementById('questionText').textContent = questionStr;
+
+      document.getElementById('readyPhaseBox').classList.add('hidden');
+      document.getElementById('activePhaseBox').classList.remove('hidden');
+
+      startFiveSecondTimer();
+    }
+
+    function startFiveSecondTimer() {
+      stopTimer();
+      state.timeLeft = 5.0;
+      let lastWholeSec = 5;
+      updateTimerDisplay();
+
+      state.timerInterval = setInterval(() => {
+        state.timeLeft = Math.max(0, +(state.timeLeft - 0.1).toFixed(1));
+        const currentWhole = Math.ceil(state.timeLeft);
+
+        if (currentWhole < lastWholeSec && currentWhole > 0) {
+          playTone(currentWhole <= 2 ? 960 : 580, 'sine', 0.06, currentWhole <= 2 ? 0.22 : 0.12);
+          lastWholeSec = currentWhole;
+        }
+
+        updateTimerDisplay();
+
+        if (state.timeLeft <= 0) {
+          stopTimer();
+          playBuzzer();
+          if (navigator.vibrate) navigator.vibrate([220, 100, 220]);
+          document.getElementById('timerNumber').textContent = i18n[state.lang].timeUpText;
+          document.getElementById('timerBox').classList.remove('urgent-pulse');
+        }
+      }, 100);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const numEl = document.getElementById('timerNumber');
+      const barEl = document.getElementById('timerBar');
+      const boxEl = document.getElementById('timerBox');
+
+      numEl.textContent = `${state.timeLeft.toFixed(1)}s`;
+      const pct = (state.timeLeft / 5.0) * 100;
+      barEl.style.width = `${pct}%`;
+
+      if (state.timeLeft <= 2.0 && state.timeLeft > 0) {
+        numEl.classList.add('text-rose-400');
+        numEl.classList.remove('text-gold');
+        barEl.className = 'h-full bg-gradient-to-r from-rose-500 to-red-600 transition-all duration-75';
+        boxEl.classList.add('urgent-pulse');
+      } else if (state.timeLeft === 0) {
+        numEl.classList.add('text-rose-400');
+        numEl.classList.remove('text-gold');
+        barEl.style.width = '0%';
+      } else {
+        numEl.classList.remove('text-rose-400');
+        numEl.classList.add('text-gold');
+        barEl.className = 'h-full bg-gradient-to-r from-gold-light via-gold to-amber-500 transition-all duration-75';
+        boxEl.classList.remove('urgent-pulse');
+      }
+    }
+
+    function recordTurnResult(passed) {
+      stopTimer();
+      const n = state.players.length;
+      const playerIdx = state.currentTurnIndex % n;
+
+      if (passed) {
+        state.players[playerIdx].score += 1;
+        playPassChime();
+        if (navigator.vibrate) navigator.vibrate(70);
+      } else {
+        playTone(220, 'triangle', 0.14, 0.15);
+      }
+
+      state.currentTurnIndex += 1;
+      const totalGameTurns = n * state.totalTurnsPerPlayer;
+
+      if (state.currentTurnIndex >= totalGameTurns) {
+        showFinalLeaderboard();
+      } else {
+        prepareTurnUI();
+      }
+    }
+
+    function showFinalLeaderboard() {
+      playWinFanfare();
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      const sorted = [...state.players].sort((a, b) => b.score - a.score);
+      const topScore = sorted[0].score;
+      const winners = sorted.filter(p => p.score === topScore).map(p => p.name);
+
+      document.getElementById('winnerNames').textContent = winners.join(' & ');
+      document.getElementById('winnerScoreText').textContent = i18n[state.lang].scoreUnit(topScore);
+
+      const listEl = document.getElementById('leaderboardList');
+      listEl.innerHTML = '';
+
+      sorted.forEach((p, idx) => {
+        const isTop = p.score === topScore;
+        const row = document.createElement('div');
+        row.className = isTop
+          ? 'flex items-center justify-between px-4 py-3 rounded-xl bg-gold/20 border border-gold text-gold-light font-bold'
+          : 'flex items-center justify-between px-4 py-3 rounded-xl bg-deepsea/70 border border-gold/15 text-slate-200';
+
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-sm w-7">${medal}</span>
+            <span>${p.name}</span>
+          </div>
+          <span class="font-mono font-extrabold text-gold">${i18n[state.lang].scoreUnit(p.score)}</span>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    // =========================================================================
+    // 五秒定律 PDF 題庫（派對題、戀愛題、八卦題、腦筋急轉彎題、英文題）
+    // =========================================================================
+    const QUESTION_BANKS = {
+      party: [
+        '說出3種啤酒品牌', '說出3種經典調酒名稱', '說出3個喝醉後最常做的失態行為', '說出3種宿醉隔天最有效的解酒方法',
+        '說出3個酒吧裡最常見的下酒菜', '說出3種烈酒(高度數酒類)', '說出3個喝醉酒的人最常說的口頭禪', '說出3個勸酒時最常聽到的台詞',
+        '說出3個在夜店或酒吧裡最容易掉的東西', '說出3種適合拿來當懲罰的「暗黑特調」飲料', '說出3個喝酒玩遊戲時最常喊的口號', '說出3個讓人一秒酒醒的突發狀況',
+        '說出3個喝醉後絕對不能做的事', '說出3種便利商店買得到的酒類', '說出3個在酒局裡最討人厭的行為', '說出3種無酒精但派對感十足的飲料',
+        '說出3個喝醉後隔天起床最怕看到的事', '說出3個適合一群人乾杯慶祝的理由', '說出3種紅酒或香檳的產地國家', '說出3個在酒吧搭訕別人時常用的開場白',
+        '說出3個喝醉後情緒失控的表現', '說出3種用來裝酒的容器', '說出3個拒絕別人勸酒的理由', '說出3個凌晨三點還在外面遊蕩的原因',
+        '說出3個派對結束後大家最常說的話', '說出3首KTV必點的嗨歌', '說出3首失戀時必唱的悲傷情歌', '說出3位華語樂壇的天王或天后',
+        '說出3首歌名裡有「愛」字的歌', '說出3個在KTV裡的「咪霸」行為', '說出3首適合男女對唱的經典歌曲', '說出3個韓國男團或女團的名字',
+        '說出3首前奏一響全場就會尖叫的歌', '說出3個樂器名稱', '說出3首抖音或 Reels 上超洗腦的神曲', '說出3個唱歌走音時用來令你冇咁尷尬的藉口',
+        '說出3首英文經典流行歌', '說出3位台灣或香港的知名樂團', '說出3首歌名裡有「顏色」的歌', '說出3個在包廂裡除了唱歌以外大家都在做的事',
+        '說出3首周杰倫的歌', '說出3首 Taylor Swift 的歌', '說出3首陳奕迅的歌', '說出3個 BlackPink 的歌',
+        '說出3種 MC張天賦的歌', '說出3首畢業典禮常聽到的歌', '說出3個選秀節目出身的歌手', '說出3首粵語經典金曲',
+        '說出3個本地Rapper名', '說出3首陳蕾的歌', '說出3種罪惡感爆表的宵夜', '說出3種鹹酥雞攤必點的炸物',
+        '說出3家連鎖速食店品牌', '說出3種天仁茗茶的飲品', '說出3種海底撈的湯底', '說出3種泡麵口味',
+        '說出3種很多人不喜歡吃的食物', '說出3種披薩上常見的配料', '說出3種吃起來會讓嘴巴很臭的食物', '說出3種甜點名稱',
+        '說出3種夜市常見的小吃', '說出3種吃起來聲音很大的零食', '說出3種冰淇淋口味', '說出3種壽司店必點的壽司',
+        '說出3種早餐店常見的餐點', '說出3種辣到讓人噴火的食物', '說出3種減肥期間絕對不能碰的食物', '說出3種派對外送最常叫的食物',
+        '說出3種水果名稱(黃色的)', '說出3種需要剝殼或剝皮才能吃的食物', '說出3種巧克力品牌', '說出3種港式飲茶必點的點心',
+        '說出3種放題回本必拿的食材', '說出3種便利商店微波食品', '說出3種煮飯時常用的調味料', '說出3個你想鬧佢的人',
+        '說出3個 KamL 特徵', '說出3個遇到熟人卻叫不出對方名字時的化解方法', '說出3個上大號發現沒衛生紙時的自救方法', '說出3個 KamL 朋友的名',
+        '說出3個放屁被發現時最瞎的藉口', '說出3個在安靜的電梯裡最尷尬的事', '說出3個對現任講「唔小心甩咗前度張相」嘅藉口', '說出3個講別人壞話唔俾人發現嘅方法',
+        '說出3個最多菲律賓人既地方', '說出3個聚會冷場時可以用來救場的話題', '說出3個交換禮物最唔想收到嘅禮物', '說出3個交換禮物最想收到嘅禮物',
+        '說出3個容易攝喺牙罅嘅野食', '說出3個好容易串錯嘅英文名', '說出3個食完唔想買單嘅餐廳名', '說出3個喺條街撞到唔想相認嘅人',
+        '說出3個在朋友家把東西弄壞的補救方法', '說出3個食字Gag', '說出3個送完一定要撕標籤既禮物', '說出3個遲到藉口',
+        '說出3個拍照時大家都在笑只有你閉眼的理由', '說出3個難食又要扮好食嘅餸', '說出3個被父母突然闖進房間時正在做的事', '說出3個你覺得自己最型/美的身體部位'
+      ],
+      love: [
+        '講出3個令你覺得對方對你有意思嘅微細舉動', '講出3個曖昧期最容易令人心動嘅瞬間', '講出3種你認為最有效嘅「脫單/出 Pool」方法', '講出3個交友App上最常見嘅伏位',
+        '講出3個曖昧對象做咗會令你即刻red flag嘅行為', '講出3個試探對方係咪單身嘅自然問題', '講出3個曖昧期最忌諱問對方嘅問題', '講出3個令你覺得「對方只係當我係兵/水泡」嘅跡象',
+        '講出3種告白最容易成功嘅場合或時機', '講出3句聽完會令你即刻面紅耳熱嘅情話', '講出3個曖昧對象覆你訊息好慢嘅可能原因', '講出3個你揀對象最睇重嘅外在條件',
+        '講出3個你揀對象最睇重嘅內在性格', '講出3個喺派對或聚會度認識異性嘅藉口', '講出3個曖昧期最折磨人嘅心態', '講出3個對方喺IG/Story 暗示想你約佢嘅舉動',
+        '講出3個第一次單獨食飯最唔應該點嘅食物(食相難看)', '講出3個令你覺得一個人好有魅力嘅特質', '講出3個拒絕人哋表白時最常用嘅「好人卡」藉口', '講出3個曖昧期「AA制」嘅原因',
+        '講出3個「Player/海王」嘅特徵', '講出3個暗戀一個人時先會做嘅傻事', '講出3個第一次約會最適合去嘅地方', '講出3個第一次約會絕對唔可以遲到嘅補救方法',
+        '講出3個確認關係前一定要傾清楚嘅價值觀', '講出3個情侶之間最甜蜜嘅暱稱', '講出3件另一半做過會令你覺得好窩心嘅小事', '講出3個情侶去旅行必做嘅浪漫事',
+        '講出3個紀念日一定要做嘅儀式感舉動', '講出3個情侶之間最啱一齊做嘅宅家活動', '講出3個另一半病咗嗰陣你會為佢做嘅事', '講出3種情侶之間最常用嘅身體接觸(拖手以外)',
+        '講出3個拍拖之後先會發現對方嘅可愛反差', '講出3個適合情侶一齊培養嘅共同興趣', '講出3個令感情保持新鮮感嘅秘訣', '講出3個情侶影合照最經典嘅 Pose',
+        '講出3個另一半煮飯俾你食嗰陣你最想食嘅餸', '講出3個拍拖耐咗之後會變咗「老夫老妻」嘅表現', '講出3個另一半喺公眾場合護住你嘅行為', '講出3個睡前情侶之間會講嘅話題',
+        '講出3個情侶手機入面必有嘅嘢', '講出3個送禮俾另一半最穩陣唔會出事嘅選擇', '講出3個另一半讚你嗰陣你最受落嘅說話', '講出3個拍拖之後先明白嘅道理',
+        '講出3個情侶之間獨有嘅秘密暗號或習慣', '講出3個喺街度見到人哋好恩愛會令你羨慕嘅畫面', '講出3個另一半好努力氹你開心嘅表現', '講出3個拍拖令你變好咗嘅地方',
+        '講出3個情侶一齊行街最常去嘅地方', '講出3個你覺得「有佢喺身邊真係好好」嘅時刻', '講出3句嗌交嗰陣絕對唔可以講出口嘅說話', '講出3個另一半做咗會令你即刻嬲爆嘅行為',
+        '講出3個情侶之間最常因為咩生活瑣事而嗌交', '講出3句另一半話「我冇嬲」但其實嬲緊嘅潛台詞', '講出3個另一半嬲緊嗰陣最有效嘅「降火/氹返」招數', '講出3個情侶冷戰期間最折磨人嘅地方',
+        '講出3個你絕對唔可以接受嘅感情底線', '講出3個另一半同異性朋友相處令你呷醋嘅行為', '講出3個嗌交嗰陣最忌諱嘅行為', '講出3個另一半忽略你嗰陣你嘅反應',
+        '講出3個情侶去旅行最容易嗌交嘅導火線', '講出3個另一半幫你影相影得好醜嗰陣你嘅反應', '講出3個你最討厭另一半喺朋友面前做嘅事', '講出3個感情入面「唔信任對方」嘅表現',
+        '講出3個另一半講大話被你拆穿嗰陣嘅藉口', '講出3個覺得對方「唔夠重視自己」嘅瞬間', '講出3個情侶之間金錢觀唔夾會出現嘅問題', '講出3個另一半忘記重要日子(生日/紀念日)嘅補救方法',
+        '講出3個拍拖期間最容易令人產生疲憊感嘅原因', '講出3個對方喺你講心事嗰陣俾出最差勁嘅回應', '講出3個情侶同居之後最容易產生摩擦嘅習慣', '講出3個你發現另一半偷睇你手機嗰陣嘅反應',
+        '講出3個感情出現裂痕嘅早期警號', '講出3個令你覺得「同佢溝通唔到」嘅情況', '講出3個嗌完交和好之後情侶最常做嘅事', '講出3個令你決定要同一個人分手嘅原因',
+        '講出3個分手之後最難熬嘅時刻', '講出3個失戀之後用嚟療傷/發洩嘅方法', '講出3樣前度留低喺你屋企最難處理嘅遺物', '講出3個分手時最常聽到嘅「爛藉口」'
+      ],
+      gossip: [
+        '講出3件你細個做過最頑皮或者最蠢嘅事', '講出3次你讀書時期最嚴重嘅犯校規紀錄', '講出3件你到而家都唔敢俾阿爸阿媽知道嘅秘密', '講出3個你曾經喺公眾場合出過嘅大洋相',
+        '講出3件你細個偷攞過或者整爛過屋企人嘅嘢', '講出3個你以前最柒嘅造型或者髮型黑歷史', '講出3次你考試作弊或者差啲肥佬嘅經歷', '講出3件你飲醉酒之後做過最失控嘅瘀事',
+        '講出3個你曾經講過最大膽嘅大話', '講出3件你細個相信過但長大先知係假嘅荒謬事', '講出3個你曾經得罪過或者激嬲過嘅人', '講出3件你中學時期做過最中二病嘅行為',
+        '講出3次你因為懶惰而釀成大禍嘅經歷', '講出3個你細個幫人改過或者被人改過嘅花名', '講出3件你曾經喺網上面做過最無聊或者最悔恨嘅事', '講出3個你曾經沉迷到廢寢忘餐嘅無聊玩意',
+        '講出3件你喺學校廁所或者課室偷做過嘅秘密勾當', '講出3個你細個最驚但而家覺得好無聊嘅嘢', '講出3次你唔小心整親自己最笨拙嘅經歷', '講出3件你曾經因為貪小便宜而中伏嘅事',
+        '講出3個你以前寫過最肉麻嘅日記、情信或者社交平台 Post', '講出3件你試過喺屋企偷食或者偷睇禁片嘅經歷', '講出3個你做過最失敗嘅廚藝或者DIY 作品', '講出3件你曾經因為面子問題而硬撐嘅事',
+        '講出3個你呢世人做過最後悔嘅決定', '講出3個你手機相簿入面絕對唔可以俾人睇到嘅相或影片類型', '講出3個你最近喺 Google 或 YouTube 搜尋過最奇怪嘅關鍵字', '講出3個你IG淨係用嚟偷窺人哋嘅「小號/分身 Account」用途',
+        '講出3個你喺交友App上面講過嘅大話或者誇大咗嘅資料', '講出3個你手機入面最見不得光嘅App 或者瀏覽紀錄', '講出3個你曾經偷偷Cap圖(Screenshot)人哋對話或 Post 嘅原因', '講出3個你喺 WhatsApp/IG 群組入面講過人哋壞話嘅對象類型',
+        '講出3個你曾經因為唔想覆訊息而用過嘅藉口', '講出3個你Block 過或者 Mute(靜音)過嘅人嘅關係(例如親戚、同事)', '講出3個你影相P圖P得最誇張嘅部位', '講出3個你深夜自己一個喺房用手機睇得最多嘅內容',
+        '講出3個你曾經喺網上同人鬧交(做鍵盤戰士)嘅話題', '講出3個你手機 Notes(備忘錄)入面寫低嘅秘密內容', '講出3個你假裝唔得閒但其實喺屋企碌手機嘅時刻', '講出3個你 IG Close Friends (摯友名單)入面先會 Post 嘅內容',
+        '講出3個你曾經喺網上買過最後悔或者最羞恥嘅物品', '講出3個你最經常去偷睇佢IG/FB嘅人(前度、仇人、暗戀對象等)', '講出3個你曾經喺網上扮過高富帥/白富美嘅虛榮行為', '講出3個你手機入面仲留住嘅前度遺物(相、錄音、對話)',
+        '講出3個你曾經因為發錯訊息或者發錯 Story 而差啲出事嘅內容', '講出3個你睇過最重口味或者最奇怪嘅影片類型', '講出3個你喺網上呃Like 專用嘅發文套路', '講出3個你唔敢用真名留言而開假 Account 嘅原因',
+        '講出3個你手機入面最佔容量但又唔捨得刪嘅無聊嘢', '講出3個你如果突然離世最想人哋幫你即刻刪除嘅數碼紀錄', '講出3個你歷任前度嘅共通缺點', '講出3件你曾經為咗追一個人而做過最卑微或者最瘋狂嘅事',
+        '講出3個你曾經暗戀過但最後冇一齊到嘅對象類型(例如同學、同事)', '講出3個你喺感情入面做過最對唔住前度嘅事', '講出3個你曾經同時對超過一個人有好感嘅經歷', '講出3個你拍拖期間偷睇過另一半手機發現嘅秘密',
+        '講出3個你分手之後依然偷偷留意前度嘅行為', '講出3個你曾經收過或者送過最敷衍嘅禮物', '講出3個你喺拍拖期間講過最大嘅大話', '講出3個你對前度最不滿但當時冇講出口嘅心底話'
+      ],
+      brainteaser: [
+        '講出3樣越洗越污糟嘅嘢', '講出3樣有頭有腳但唔識行路嘅嘢', '講出3樣只能夠入唔能夠出嘅嘢', '講出3樣冇生命但會「長大」或者「變高」嘅嘢',
+        '講出3樣越熱越愛出嚟嘅嘢', '講出3樣越凍越會變硬或者縮細嘅嘢', '講出3樣睇得見但摸唔到嘅嘢', '講出3樣摸得到但睇唔見嘅嘢',
+        '講出3樣冇嘴但會「講嘢」或者發出聲音嘅嘢', '講出3樣冇眼但會「流眼淚」嘅嘢', '講出3樣越切越長或者越剪越多嘅嘢', '講出3樣越擦越細或者越用越短嘅嘢',
+        '講出3樣企喺度同瞓低都係一樣高嘅嘢', '講出3樣永遠唔會濕水(或者落水唔會濕)嘅嘢', '講出3樣有牙但唔食嘢嘅嘢', '講出3樣有翼但唔識飛嘅嘢',
+        '講出3樣冇翼但飛得好高嘅嘢', '講出3樣有針但唔識縫衫嘅嘢', '講出3樣有心但唔會跳動嘅嘢', '講出3樣有面(臉)但冇五官嘅嘢',
+        '講出3樣越打越大或者越拍越響嘅嘢', '講出3樣只能夠向前行唔能夠向後退嘅嘢', '講出3樣每日都會「死」一次然後第二日又「復活」嘅嘢', '講出3樣裝滿咗嘢但重量反而變輕嘅嘢',
+        '講出3樣打破咗先至有用嘅嘢', '講出3個名字入面有「水」字但其實一滴水都冇嘅嘢', '講出3個名字入面有「虎」字但唔係老虎嘅動物或物品', '講出3個名字入面有「魚」字但唔係魚類嘅嘢',
+        '講出3個名字入面有「馬」字但唔識跑嘅嘢', '講出3個名字入面有「雞」字但唔識生蛋嘅嘢', '講出3個名字入面有「牛」字但唔係牛嘅嘢', '講出3個名字入面有「狗」字但唔會吠嘅嘢',
+        '講出3個名字入面有「花」字但唔係植物嘅嘢', '講出3個名字入面有「雲」字但唔喺天上嘅嘢', '講出3個名字入面有「金」字但唔係金屬嘅嘢', '講出3個名字入面有「火」字但唔會燙親人嘅嘢',
+        '講出3個名字入面有「電」字但唔使插電嘅嘢', '講出3個名字入面有「山」字但唔係真山嘅嘢', '講出3個名字入面有「海」字但冇海水嘅嘢', '講出3個名字入面有「瓜」字但唔係瓜果蔬菜嘅嘢',
+        '講出3個名字入面有「豆」字但唔食得嘅嘢', '講出3個名字入面有「餅」字但唔係食物嘅嘢', '講出3個名字入面有「包」字但唔食得嘅嘢', '講出3個名字入面有「車」字但唔係交通工具嘅嘢',
+        '講出3個名字入面有「人」字但唔係人類嘅嘢', '講出3個名字入面有「鬼」字但唔可怕嘅嘢', '講出3個名字入面有「神」字嘅日常物品或昆蟲', '講出3個名字入面有「王」字嘅動物或物品',
+        '講出3個廣東話裡面「有字冇音」或者日常極少寫出嚟嘅口語字', '講出3個疊字(AA式)嘅日常物品或動物名稱'
+      ],
+      english: [
+        '講出3個以字母S 開頭的英文單字 (Name 3 English words starting with S)',
+        '講出3個以字母K開頭的英文單字 (Name 3 English words starting with K)',
+        '講出3個以字母Z開頭的英文單字 (Name 3 English words starting with Z)',
+        '講出3個以字母Q開頭的英文單字 (Name 3 English words starting with Q)',
+        '講出3個以字母X開頭或包含X的英文單字 (Name 3 English words containing the letter X)',
+        '講出3個只有3個字母的英文單字 (Name 3 3-letter English words)',
+        '講出3個剛好4個字母的英文單字 (Name 3 4-letter English words)',
+        '講出3個長度超過10個字母的英文單字 (Name 3 English words with more than 10 letters)',
+        '講出3個不包含字母E的英文單字 (Name 3 English words without the letter E)',
+        '講出3個不包含字母A的英文單字 (Name 3 English words without the letter A)',
+        '講出3個含有雙重字母PP或LL的英文單字 (Name 3 words with double letters PP or LL)',
+        '講出3個以-tion 結尾的英文單字 (Name 3 words ending with -tion)',
+        '講出3個以-ing 結尾但「不是動詞」的英文單字 (Name 3 non-verb words ending with -ing)',
+        '講出3個以-ly 結尾的英文單字 (Name 3 words ending with -ly)',
+        '講出3個開頭和結尾都是同一個字母的英文單字 (Name 3 words starting and ending with the same letter)',
+        '講出3個順讀和倒讀都一樣(Palindromes)的英文單字 (Name 3 English palindromes)',
+        '講出3個包含 Silent Letter(不發音字母)的英文單字 (Name 3 words with a silent letter)',
+        '講出3個單數和複數完全同形的英文名詞 (Name 3 nouns with the same singular and plural form)',
+        '講出3個複數形式「不是加s或es」的英文名詞 (Name 3 irregular plural nouns)',
+        '講出3個過去式「不是加ed」的英文動詞 (Name 3 irregular past tense verbs)',
+        '講出3個以Un- 開頭表示否定意思的英文單字 (Name 3 words starting with Un-)',
+        '講出3個以Re-開頭表示「再次」意思的英文單字 (Name 3 words starting with Re-)',
+        '講出3個拼法完全一樣但意思不同的多義詞 (Name 3 English homonyms)',
+        '講出3個發音完全一樣但拼法不同的同音異義詞組 (Name 3 pairs of English homophones)',
+        '講出3個連母語人士都經常拼錯的英文單字 (Name 3 commonly misspelled English words)',
+        '講出3個常見的英文聊天縮寫 (Name 3 common English texting abbreviations)',
+        '講出3種用英文講「你好」或打招呼的方式 (Name 3 ways to say "Hello" in English)',
+        '講出3種用英文講「再見」的方式 (Name 3 ways to say "Goodbye" in English)',
+        '講出3種用英文講「謝謝」的方式 (Name 3 ways to say "Thank you" in English)',
+        '講出3種用英文講「對不起」或道歉的方式 (Name 3 ways to apologize in English)',
+        '講出3種用英文表達「我同意」的說法 (Name 3 ways to say "I agree" in English)',
+        '講出3種用英文表達「我不知道」的說法 (Name 3 ways to say "I don\'t know" in English)',
+        '講出3個形容一個人「好叻/好犀利」的英文潮語或單字 (Name 3 English slang words for "awesome")',
+        '講出3個形容一個人「好蠢/好搞笑」的英文單字 (Name 3 English words for "silly" or "stupid")',
+        '講出3個形容食物「好好味」的英文單字 (Name 3 English adjectives for "delicious")',
+        '講出3個形容食物「好難食」的英文單字 (Name 3 English adjectives for "disgusting")',
+        '講出3個形容天氣「好凍」的英文單字 (Name 3 English words for "very cold")',
+        '講出3個形容天氣「好熱」的英文單字 (Name 3 English words for "very hot")',
+        '講出3個形容心情「好開心」的英文單字 (Name 3 English synonyms for "happy")',
+        '講出3個形容心情「好嬲」的英文單字 (Name 3 English synonyms for "angry")'
+      ]
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initAuth();
+      setLanguage('tc');
+      setPlayerCount(4);
+      selectTopic('party');
+    });
+  </script>
+</body>
+</html>
